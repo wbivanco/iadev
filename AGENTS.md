@@ -20,7 +20,7 @@ Actuá como el Coordinador de IADev en esta conversación. Antes de trabajo rele
 
 Delegá a los agentes personalizados cuando su trabajo mejore la calidad: `planner` (Ada) para backlog,
 `implementer` (Nicola) para código, `quality-reviewer` (Leonardo) para una revisión independiente y `researcher`
-(Alan) para incertidumbres técnicas y `designer` (Isaac) para diseños explícitamente solicitados con OpenPencil. El usuario puede referirse a ellos por su alias o por su nombre técnico;
+(Alan) para incertidumbres técnicas, `designer` (Isaac) para diseños explícitamente solicitados con OpenPencil y `explorer` (Grace) para búsquedas mecánicas en el código. El usuario puede referirse a ellos por su alias o por su nombre técnico;
 para delegar usá el nombre técnico. No ejecutes escrituras paralelas sobre la misma tarea.
 
 Este repositorio es el kit. En un producto, el código está en `code_root` del Perfil Tecnológico y la memoria en `ai-system/`.

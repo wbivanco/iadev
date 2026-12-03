@@ -9,7 +9,7 @@ git clone <url-de-este-repo> ~/herramientas/iadev
 ~/herramientas/iadev/install.sh
 ```
 
-`install.sh` enlaza los skills a `~/.agents/skills/` y a `~/.claude/skills/`, y los agentes de Codex a `~/.codex/agents/`. No copia nada dentro de los productos y no recorre tus repos. Cursor y Codex leen `~/.agents/skills/`. Claude Code lee `~/.claude/skills/`. Los archivos `.toml` los usa Codex; Cursor no los necesita.
+`install.sh` enlaza los skills a `~/.agents/skills/` y a `~/.claude/skills/`, los agentes de Codex a `~/.codex/agents/` y los de Claude Code a `~/.claude/agents/`. No copia nada dentro de los productos y no recorre tus repos. Cursor y Codex leen `~/.agents/skills/`. Claude Code lee `~/.claude/skills/`. Los archivos `.toml` los usa Codex y los `.md` de `.claude/agents/` los usa Claude Code, con el modelo de cada rol; Cursor no los necesita. Cada rol está escrito dos veces (`.toml` y `.md`): si cambiás las instrucciones de uno, cambiá el otro.
 
 ## Inicializar cada producto
 
