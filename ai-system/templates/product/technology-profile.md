@@ -24,6 +24,16 @@ Herramienta de codificación recomendada según la complejidad de la tarea. Text
 - herramienta_media:
 - herramienta_baja:
 
+## Enrutamiento de modelos (opcional)
+
+Nivel de modelo por rol. Cada herramienta lo aplica a su manera: en Claude Code, alto = Opus, medio = Sonnet, bajo = Haiku (agentes de `.claude/agents/`). Si la herramienta no permite elegir modelo, es una recomendación.
+
+- coordinador y planificación: alto
+- implementación: medio
+- revisión de calidad: alto
+- investigación técnica: alto
+- búsqueda en el código: bajo
+
 ## Decisiones diferidas
 
 ## Historial

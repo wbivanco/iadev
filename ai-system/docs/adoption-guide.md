@@ -17,7 +17,7 @@ La instalación del motor y el `init` de cada producto están en el [README de l
 - `ai-system/`: Brief, Perfil, Backlog, memoria y tablero. Se versiona y no se despliega.
 - Código en `code_root` del Perfil Tecnológico. En un producto nuevo es la raíz del repo. Un repo que todavía tiene `workspace/` se convierte al correr `init.sh`: el código pasa a la raíz y `ai-system/` se conserva.
 
-El motor (`.agents/skills/` y `.codex/agents/`) permanece en el repo del kit. Cursor usa los skills. Codex, además, usa los agentes `.toml`.
+El motor (`.agents/skills/`, `.codex/agents/` y `.claude/agents/`) permanece en el repo del kit. Cursor usa los skills. Codex, además, usa los agentes `.toml`, y Claude Code los `.md` de `.claude/agents/`.
 
 ## Inicio
 
@@ -45,4 +45,8 @@ Cada tarea del Backlog lleva `complejidad` (baja, media o alta). En el Perfil, l
 
 ## Agentes
 
-El chat principal es el Coordinador, guiado por el skill `aidev-coordinator`. Puede delegar a `planner` (Ada) para backlog, `implementer` (Nicola) para código, `quality-reviewer` (Leonardo) para una revisión independiente, `researcher` (Alan) para incertidumbres técnicas y `designer` (Isaac, sólo para diseño explícitamente solicitado). En Codex esos roles están en `.codex/agents/`. En Cursor el mismo chat sigue el skill correspondiente. Los alias y los nombres técnicos son equivalentes al pedir una delegación; internamente se usa el nombre técnico. La planificación y revisión pueden delegarse; las escrituras de una tarea se hacen en secuencia para evitar conflictos.
+El chat principal es el Coordinador, guiado por el skill `aidev-coordinator`. Puede delegar a `planner` (Ada) para backlog, `implementer` (Nicola) para código, `quality-reviewer` (Leonardo) para una revisión independiente, `researcher` (Alan) para incertidumbres técnicas, `designer` (Isaac, sólo para diseño explícitamente solicitado) y `explorer` (Grace) para búsquedas mecánicas en el código, que devuelve ubicaciones y no resúmenes. En Codex esos roles están en `.codex/agents/` y en Claude Code en `.claude/agents/`. En Cursor el mismo chat sigue el skill correspondiente. Las tareas de complejidad baja se hacen en el chat principal, sin delegar.
+
+### Modelo según el rol
+
+En el Perfil, la sección `Enrutamiento de modelos` fija un nivel por rol: alto para coordinar, planificar, revisar e investigar; medio para implementar; bajo para buscar en el código. En Claude Code se aplica solo: cada agente de `.claude/agents/` declara su modelo (planner, quality-reviewer y researcher en Opus; implementer y designer en Sonnet; explorer en Haiku) y el chat principal usa el que elijas con `/model`. En una herramienta sin agentes o sin elección de modelo, el Coordinador hace el trabajo en el chat y avisa qué nivel conviene. La lectura de specs y aprobaciones nunca se delega en un modelo de nivel bajo. Los alias y los nombres técnicos son equivalentes al pedir una delegación; internamente se usa el nombre técnico. La planificación y revisión pueden delegarse; las escrituras de una tarea se hacen en secuencia para evitar conflictos.
