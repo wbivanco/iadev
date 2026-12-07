@@ -275,6 +275,7 @@ copy_if_missing "$SEED/context.md" "$TARGET/ai-system/memory/context.md"
 copy_if_missing "$SEED/ai-system-readme.md" "$TARGET/ai-system/README.md"
 replace_agents
 copy_if_missing "$SEED/CLAUDE.md" "$TARGET/CLAUDE.md"
+copy_if_missing "$SEED/claude-settings.json" "$TARGET/.claude/settings.json"
 ensure_code_root
 remove_old_motor
 
