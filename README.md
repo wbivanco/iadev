@@ -51,6 +51,18 @@ Un cambio en un skill o agente que ya estaba enlazado se ve en todos los proyect
 - Si el pipeline publica solo `dist/`, `build/` o un binario, no entran al artefacto.
 - Si el servidor hace `git pull` del repo completo, excluí `ai-system/` y `AGENTS.md` en esa herramienta (por ejemplo `.vercelignore` o `rsync --exclude`). `.dockerignore` en ese caso no actúa.
 
+## Permisos de Claude Code
+
+`init` crea `.claude/settings.json` si no existe. Claude Code edita archivos sin pedir confirmación en cada uno (`acceptEdits`), sigue pidiendo permiso para los comandos de terminal y tiene prohibidos `git push`, `rm -rf` y leer `.env`. El control está en dos puntos: aprobar la tarea antes de empezar y revisar el diff completo al cerrarla.
+
+Agregá en `allow` los comandos de calidad del Perfil para que no pidan confirmación, por ejemplo en Laravel:
+
+```json
+"Bash(php artisan test:*)", "Bash(./vendor/bin/pint:*)"
+```
+
+Ese archivo se commitea en el producto. Las preferencias personales van en `.claude/settings.local.json`, que no se commitea.
+
 ## Proyecto que ya tenía IADev
 
 En la raíz de ese repo:

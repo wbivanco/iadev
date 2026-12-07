@@ -5,7 +5,7 @@ description: Valida formato, lint, pruebas, convenciones y riesgos técnicos de 
 
 # Calidad IADev
 
-Leé el Perfil Tecnológico para encontrar formato, lint y tests. Ejecutá sólo los comandos aplicables y reportá resultados sin ocultar fallos. Para cambios no triviales, pedí una revisión independiente a `quality-reviewer`.
+Leé el Perfil Tecnológico para encontrar formato, lint y tests. Ejecutá sólo los comandos aplicables y reportá resultados sin ocultar fallos. La evidencia es el comando exacto y el resumen literal de su salida (pruebas ejecutadas, fallos, advertencias); "pasó" sin salida no es evidencia. Si un chequeo no se pudo correr, decilo. Para cambios no triviales, pedí una revisión independiente a `quality-reviewer`.
 
 Si la tarea cambia código, corré `aidev-deuda-tecnica`: si la medición empeoró, la tarea vuelve a implementación.
 
